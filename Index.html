@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Simple</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .calculadora {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-top: 0;
+        }
+        
+        .campo {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: bold;
+        }
+        
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="number"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        select {
+            cursor: pointer;
+            background-color: white;
+        }
+        
+        #resultado {
+            background-color: #f0f0f0;
+            font-weight: bold;
+            color: #667eea;
+            font-size: 18px;
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .calculadora {
+                padding: 20px;
+            }
+            
+            h2 {
+                font-size: 22px;
+            }
+            
+            input[type="number"],
+            select,
+            #resultado {
+                font-size: 14px;
+                padding: 8px;
+            }
+            
+            .campo {
+                margin-bottom: 15px;
+            }
+        }
+        
+        @media (max-width: 320px) {
+            .calculadora {
+                padding: 15px;
+            }
+            
+            h2 {
+                font-size: 20px;
+            }
+            
+            label {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="calculadora">
+        <h2>Calculadora</h2>
+        
+        <div class="campo">
+            <label for="numero1">Primer número:</label>
+            <input type="number" id="numero1" placeholder="Ingresa un número" step="any">
+        </div>
+        
+        <div class="campo">
+            <label for="numero2">Segundo número:</label>
+            <input type="number" id="numero2" placeholder="Ingresa un número" step="any">
+        </div>
+        
+        <div class="campo">
+            <label for="operacion">Operación:</label>
+            <select id="operacion">
+                <option value="">Selecciona una operación</option>
+                <option value="suma">Suma (+)</option>
+                <option value="resta">Resta (-)</option>
+                <option value="multiplicacion">Multiplicación (×)</option>
+                <option value="division">División (÷)</option>
+            </select>
+        </div>
+        
+        <div class="campo">
+            <label for="resultado">Resultado:</label>
+            <input type="text" id="resultado" readonly placeholder="El resultado aparecerá aquí">
+        </div>
+    </div>
+
+    <script>
+        const num1 = document.getElementById('numero1');
+        const num2 = document.getElementById('numero2');
+        const operacion = document.getElementById('operacion');
+        const resultado = document.getElementById('resultado');
+        
+        function calcular() {
+            const valor1 = parseFloat(num1.value);
+            const valor2 = parseFloat(num2.value);
+            const op = operacion.value;
+            
+            if (isNaN(valor1) || isNaN(valor2)) {
+                resultado.value = '';
+                return;
+            }
+            
+            if (!op) {
+                resultado.value = '';
+                return;
+            }
+            
+            let res;
+            
+            switch(op) {
+                case 'suma':
+                    res = valor1 + valor2;
+                    break;
+                case 'resta':
+                    res = valor1 - valor2;
+                    break;
+                case 'multiplicacion':
+                    res = valor1 * valor2;
+                    break;
+                case 'division':
+                    if (valor2 === 0) {
+                        resultado.value = 'Error: División por cero';
+                        return;
+                    }
+                    res = valor1 / valor2;
+                    break;
+            }
+            
+            resultado.value = res;
+        }
+        
+        num1.addEventListener('input', calcular);
+        num2.addEventListener('input', calcular);
+        operacion.addEventListener('change', calcular);
+    </script>
+</body>
+</html>
