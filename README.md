@@ -307,3 +307,26 @@ Esta calculadora es una herramienta simple pero efectiva que demuestra:
 - UX intuitiva
 
 Es perfecta como proyecto educativo o como base para una calculadora más compleja.
+
+## Tareas Pendientes
+
+- [ ] Implementar historial de cálculos con LocalStorage
+- [ ] Añadir más operaciones matemáticas (potencia, raíz cuadrada, porcentaje)
+- [ ] Crear teclado virtual numérico
+- [ ] Implementar modo oscuro
+- [ ] Añadir funciones de memoria (M+, M-, MR, MC)
+- [ ] Incluir atajos de teclado
+- [ ] Añadir botón para copiar resultado al portapapeles
+- [ ] Implementar formato de números con separador de miles
+- [ ] Crear modo científico con funciones trigonométricas
+- [ ] Añadir animaciones al actualizar resultados
+- [ ] Implementar límite de decimales configurable
+- [ ] Crear tests unitarios para las funciones de cálculo
+- [ ] Optimizar para accesibilidad (ARIA labels)
+- [ ] Añadir soporte multi-idioma
+
+## Homenaje al Microprocesador 6502
+
+![Microprocesador 6502](https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/MOS_6502AD_4585_top.jpg/800px-MOS_6502AD_4585_top.jpg)
+
+*El legendario MOS Technology 6502, un microprocesador de 8 bits que revolucionó la informática personal en los años 70 y 80. Fue el corazón de sistemas emblemáticos como el Apple II, Commodore 64, Atari 2600 y NES. Su diseño simple pero elegante, similar al de esta calculadora, demostró que la eficiencia y la simplicidad pueden lograr grandes cosas.*
